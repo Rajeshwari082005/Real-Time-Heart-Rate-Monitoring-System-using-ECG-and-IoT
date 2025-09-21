@@ -1,0 +1,2 @@
+# Real-Time-Heart-Rate-Monitoring-System-using-ECG-and-IoT
+Real-Time Heart Rate Monitoring System using ECG and IoT continuously measures a patient’s heart rate through ECG signals and transmits the data to a cloud server via IoT. Users can monitor heart activity remotely in real time, receive alerts for abnormalities, and store data for analysis, improving healthcare and early detection of cardiac issues.
