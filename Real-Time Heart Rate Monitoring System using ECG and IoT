@@ -1,0 +1,42 @@
+#define BLYNK_PRINT Serial
+#include <WiFi.h>
+#include <WiFiClient.h>
+#include <BlynkSimpleEsp32.h>
+
+// ---------- Blynk Setup ----------
+char auth[] = "YOUR_BLYNK_AUTH_TOKEN";
+char ssid[] = "YOUR_WIFI_SSID";
+char pass[] = "YOUR_WIFI_PASSWORD";
+
+// ---------- ECG Setup ----------
+const int ecgPin = 34; // ADC pin
+const int ledPin = 2;  // Optional heartbeat LED
+
+// ---------- Variables ----------
+int ecgValue = 0;
+int bpm = 0;
+unsigned long lastBeat = 0;
+const int threshold = 500; // Adjust based on ECG amplitude
+
+void setup() {
+  Serial.begin(115200);
+  pinMode(ledPin, OUTPUT);
+  Blynk.begin(auth, ssid, pass);
+}
+
+void loop() {
+  Blynk.run();
+  
+  ecgValue = analogRead(ecgPin); // Read ECG signal
+
+  // Simple threshold-based beat detection
+  if(ecgValue > threshold && millis() - lastBeat > 300){
+    lastBeat = millis();
+    bpm = 60000 / (millis() - lastBeat + 1); // Heartbeat in BPM
+    digitalWrite(ledPin, HIGH);             // Blink LED
+    delay(50);
+    digitalWrite(ledPin, LOW);
+    Blynk.virtualWrite(V1, bpm);            // Send BPM to Blynk
+    Serial.println("BPM: " + String(bpm));
+  }
+}
